@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">BTAudioGuard Event-Driven Architecture and Audio Routing Flow</title>
+  <desc id="arch-desc">Architecture diagram showing the MTA worker thread (IMMNotificationClient and DeviceClassifier), GuardEngine (one-shot debounce timer, startup and resume reconciliation, and none/pending_restore/relinquished ownership state machine), CoreAudioBackend and FxSoundBackend, STA WinForms UI (TrayAppContext and SettingsForm), and local atomic files (config.json, state.json, guard.log).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1160" height="470" rx="14" fill="#0B1220" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18" font-weight="700" fill="#F1F5F9">Event-Driven Architecture &amp; Audio Routing Flow</text>
+  <text x="36" y="64" font-family="'Consolas', monospace" font-size="12" fill="#94A3B8">No polling loops · Strict MTA Core Audio notifications · Dedicated STA WinForms UI · Atomic state persistence</text>
+  <line x1="36" y1="80" x2="1124" y2="80" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Thread Band Labels -->
+  <rect x="36" y="98" width="234" height="220" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="50" y="120" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">MTA WORKER THREAD</text>
+
+  <rect x="296" y="98" width="430" height="220" rx="10" fill="#0F172A" stroke="#2A3B54" stroke-width="1.4"/>
+  <text x="310" y="120" font-family="'Consolas', monospace" font-size="10.5" fill="#38BDF8">COORDINATION ENGINE (GuardEngine)</text>
+
+  <rect x="752" y="98" width="372" height="220" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="766" y="120" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">OS &amp; COMPANION BACKENDS</text>
+
+  <!-- Node 1: IMMNotificationClient -->
+  <rect x="52" y="138" width="202" height="72" rx="8" fill="#111C30" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="66" y="162" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">IMMNotificationClient</text>
+  <text x="66" y="180" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">StateChanged · Added</text>
+  <text x="66" y="196" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">Non-blocking callbacks</text>
+
+  <!-- Node 2: DeviceClassifier -->
+  <rect x="52" y="226" width="202" height="74" rx="8" fill="#111C30" stroke="#2A3B54" stroke-width="1.2"/>
+  <text x="66" y="250" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">DeviceClassifier</text>
+  <text x="66" y="268" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">A2DP vs. HFP / HSP</text>
+  <text x="66" y="284" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">UUID · BTHHFENUM · FormFactor</text>
+
+  <!-- Node 3: One-Shot Debounce -->
+  <rect x="314" y="138" width="166" height="72" rx="8" fill="#111C30" stroke="#2A3B54" stroke-width="1.2"/>
+  <text x="328" y="162" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">Debounce Timer</text>
+  <text x="328" y="180" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">One-shot (650 ms)</text>
+  <text x="328" y="196" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">Coalesces rapid events</text>
+
+  <!-- Node 4: Ownership State Machine -->
+  <rect x="504" y="138" width="206" height="162" rx="8" fill="#111C30" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="518" y="162" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">Ownership State</text>
+  <text x="518" y="179" font-family="'Consolas', monospace" font-size="10.5" fill="#7DD3FC">Persist before disabling</text>
+
+  <rect x="520" y="194" width="174" height="26" rx="5" fill="#0B1220" stroke="#334155" stroke-width="1"/>
+  <text x="607" y="211" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#E2E8F0">none</text>
+
+  <rect x="520" y="228" width="174" height="26" rx="5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+  <text x="607" y="245" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#E0F2FE">pending_restore</text>
+
+  <rect x="520" y="262" width="174" height="26" rx="5" fill="#0B1220" stroke="#F59E0B" stroke-width="1"/>
+  <text x="607" y="279" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#FDE68A">relinquished</text>
+
+  <!-- Node 5: Startup/Resume Reconcile -->
+  <rect x="314" y="226" width="166" height="74" rx="8" fill="#111C30" stroke="#2A3B54" stroke-width="1.2"/>
+  <text x="328" y="250" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">Reconciliation</text>
+  <text x="328" y="268" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">Startup · Sleep/Resume</text>
+  <text x="328" y="284" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">Deferred desktop arrival</text>
+
+  <!-- Node 6: CoreAudioBackend -->
+  <rect x="768" y="138" width="340" height="72" rx="8" fill="#111C30" stroke="#2A3B54" stroke-width="1.2"/>
+  <text x="784" y="162" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">CoreAudioBackend</text>
+  <text x="784" y="180" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">IPolicyConfig (undocumented COM)</text>
+  <text x="784" y="196" font-family="'Consolas', monospace" font-size="11" fill="#7DD3FC">ProbeAudioBridgeHealth (peaks + session)</text>
+
+  <!-- Node 7: FxSoundBackend -->
+  <rect x="768" y="226" width="340" height="74" rx="8" fill="#111C30" stroke="#2A3B54" stroke-width="1.2"/>
+  <text x="784" y="250" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#F1F5F9">FxSoundBackend</text>
+  <text x="784" y="268" font-family="'Consolas', monospace" font-size="11" fill="#CBD5E1">WinVerifyTrust Authenticode check</text>
+  <text x="784" y="284" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">--status · --power=0/1 · --output</text>
+
+  <!-- Bottom Band: STA UI + Atomic Files -->
+  <rect x="36" y="346" width="520" height="92" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="50" y="368" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">STA UI THREAD (WinForms)</text>
+  <rect x="52" y="380" width="236" height="44" rx="7" fill="#111C30" stroke="#2A3B54" stroke-width="1.1"/>
+  <text x="68" y="399" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">TrayAppContext</text>
+  <text x="68" y="415" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">Mutex · StopEvent · SessionEnding</text>
+  <rect x="304" y="380" width="236" height="44" rx="7" fill="#111C30" stroke="#2A3B54" stroke-width="1.1"/>
+  <text x="320" y="399" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">SettingsForm</text>
+  <text x="320" y="415" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">Devices · Opt-in Comm · Dry-run</text>
+
+  <rect x="582" y="346" width="542" height="92" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="596" y="368" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">LOCAL USER DATA DIRECTORY (Atomic Writes · No Registry Edits)</text>
+  <rect x="598" y="380" width="160" height="44" rx="7" fill="#111C30" stroke="#2A3B54" stroke-width="1.1"/>
+  <text x="678" y="399" text-anchor="middle" font-family="'Consolas', monospace" font-size="12.5" font-weight="600" fill="#E2E8F0">config.json</text>
+  <text x="678" y="415" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">schemaVersion: 2</text>
+  <rect x="773" y="380" width="160" height="44" rx="7" fill="#111C30" stroke="#2A3B54" stroke-width="1.1"/>
+  <text x="853" y="399" text-anchor="middle" font-family="'Consolas', monospace" font-size="12.5" font-weight="600" fill="#E2E8F0">state.json</text>
+  <text x="853" y="415" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">ownership state</text>
+  <rect x="948" y="380" width="160" height="44" rx="7" fill="#111C30" stroke="#2A3B54" stroke-width="1.1"/>
+  <text x="1028" y="399" text-anchor="middle" font-family="'Consolas', monospace" font-size="12.5" font-weight="600" fill="#E2E8F0">guard.log</text>
+  <text x="1028" y="415" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#94A3B8">bounded diagnostic</text>
+
+  <!-- Connectors -->
+  <line x1="254" y1="174" x2="312" y2="174" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="480" y1="174" x2="502" y2="174" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="254" y1="263" x2="312" y2="263" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  <line x1="480" y1="263" x2="502" y2="263" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="710" y1="174" x2="766" y2="174" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="263" x2="766" y2="263" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Vertical links to bottom bands -->
+  <line x1="422" y1="346" x2="422" y2="320" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  <line x1="646" y1="318" x2="646" y2="344" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  <line x1="853" y1="346" x2="853" y2="320" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+</svg>

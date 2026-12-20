@@ -1,0 +1,32 @@
+# Build outputs
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# IDE / editor files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local backups, dev data, and test artifacts
+backup/
+dev-data/
+test-evidence/
+test-run*/
+
+# Runtime configuration, state, and logs
+config.json
+state.json
+status.json
+*.log
+guard.log.*
+*.tmp
+*.bak
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

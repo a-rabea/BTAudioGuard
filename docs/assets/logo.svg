@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">BTAudioGuard Logo</title>
+  <desc id="logo-desc">Rounded dark navy square icon with a geometric dual-path audio routing switch, routing an input node along an active cyan path with a signal arc while a secondary slate path remains on standby.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111C30"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded container -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)" stroke="#1E293B" stroke-width="8"/>
+  <!-- Subtle inner technical ring -->
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#1E293B" stroke-width="2" opacity="0.7"/>
+
+  <!-- Geometric routing switch mark (legible at 32px) -->
+  <!-- Standby lower path (drawn first so active cyan path sits cleanly on top) -->
+  <path d="M 188 256 Q 224 256 246 286 L 268 316 Q 288 340 324 340 L 352 340"
+        fill="none" stroke="#475569" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Active primary path (switched cleanly to Bluetooth endpoint) -->
+  <path d="M 108 256 L 188 256 Q 224 256 246 226 L 268 196 Q 288 172 324 172 L 384 172"
+        fill="none" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Input node (Windows Core Audio source) -->
+  <circle cx="108" cy="256" r="30" fill="#0B1220" stroke="#F1F5F9" stroke-width="18"/>
+
+  <!-- Active output node + minimal signal arc -->
+  <circle cx="388" cy="172" r="28" fill="#38BDF8"/>
+  <path d="M 388 124 A 48 48 0 0 1 436 172" fill="none" stroke="#7DD3FC" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Standby lower output node -->
+  <circle cx="388" cy="340" r="24" fill="#0B1220" stroke="#64748B" stroke-width="16"/>
+</svg>
